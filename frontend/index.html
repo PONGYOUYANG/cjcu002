@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>學習紀錄</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Learning Record</p>
+          <h1>學習紀錄</h1>
+        </div>
+        <button id="logoutBtn" class="ghost hidden">登出</button>
+      </header>
+
+      <main>
+        <section id="authSection" class="card auth-card">
+          <h2>登入或註冊</h2>
+          <p class="muted">使用 Firebase Authentication 建立帳號，後端會驗證登入 Token 後才允許存取學習紀錄。</p>
+
+          <form id="authForm" class="form-grid">
+            <label>
+              Email
+              <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" placeholder="至少 6 位數" autocomplete="current-password" required />
+            </label>
+            <div class="button-row">
+              <button type="button" id="loginBtn">登入</button>
+              <button type="button" id="registerBtn" class="secondary">註冊</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="recordSection" class="hidden layout">
+          <section class="card editor-card">
+            <h2>新增學習紀錄</h2>
+            <form id="recordForm" class="form-grid">
+              <input id="recordIdInput" type="hidden" />
+              <label>
+                標題
+                <input id="titleInput" type="text" placeholder="例如：Express middleware" required />
+              </label>
+              <label>
+                分類
+                <input id="categoryInput" type="text" placeholder="例如：Backend / Firebase / JavaScript" />
+              </label>
+              <label>
+                日期
+                <input id="dateInput" type="date" />
+              </label>
+              <label>
+                學習分鐘數
+                <input id="durationInput" type="number" min="0" step="5" placeholder="60" />
+              </label>
+              <label class="full">
+                標籤，用逗號分隔
+                <input id="tagsInput" type="text" placeholder="Node.js, Express, Firestore" />
+              </label>
+              <label class="full">
+                內容
+                <textarea id="contentInput" rows="6" placeholder="今天學到什麼？卡在哪裡？下一步要做什麼？"></textarea>
+              </label>
+              <div class="button-row full">
+                <button type="submit" id="saveRecordBtn">儲存紀錄</button>
+                <button type="button" id="resetFormBtn" class="ghost">清空</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card list-card">
+            <div class="section-head">
+              <div>
+                <h2>我的紀錄</h2>
+                <p id="currentUserText" class="muted"></p>
+              </div>
+              <button id="refreshBtn" class="secondary">重新整理</button>
+            </div>
+            <div id="recordsList" class="records-list"></div>
+          </section>
+        </section>
+      </main>
+
+      <p id="messageBox" class="message hidden"></p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

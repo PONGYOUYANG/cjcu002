@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // This project writes Firestore through the Express backend with Firebase Admin SDK.
+    // The client frontend should not read or write Firestore directly.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
